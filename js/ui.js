@@ -28,6 +28,7 @@
       document.title = t._title;
       document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
       buildMarquee();
+      $$("[data-wa]").forEach(a => a.href = "https://wa.me/5566996813531?text=" + encodeURIComponent(t["c.waMsg"]));
       $$(".lang button").forEach(b => b.classList.toggle("is-active", b.dataset.lang === lang));
     };
     localStorage.setItem("agropac-lang", lang);
@@ -135,7 +136,7 @@
     const subject = (lang === "pt" ? "Contato pelo site — " : "Website contact — ") + v("nome");
     const body = `${t["f.name"]}: ${v("nome")}\n${t["f.company"]}: ${v("empresa")}\n${t["f.email"]}: ${v("email")}\n${t["f.phone"]}: ${v("telefone")}\n\n${v("mensagem")}`;
     note.textContent = t["f.ok"];
-    location.href = `mailto:contato@agropacagronegocios.com.br?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    location.href = `mailto:agropacagronegocios@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 
   $("#year").textContent = new Date().getFullYear();

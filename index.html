@@ -50,6 +50,7 @@
       <symbol id="i-plant" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 44V20M24 28c-10 0-16-6-16-15 10 0 16 6 16 15zm0-4c0-9 6-15 16-15 0 9-6 15-16 15zM14 44h20"/></g></symbol>
       <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+      <symbol id="i-wa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M8.6 8.2c.2-.5.5-.6.8-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.3 0 .5-.1.7l-.5.6c-.1.2-.1.4 0 .5.6 1.1 1.5 2 2.6 2.6.2.1.4.1.5 0l.6-.6c.2-.2.5-.2.7-.1l1.6.8c.2.1.3.3.3.5v.4c0 .4-.2.8-.6 1-.6.3-1.3.4-2 .2-2.6-.8-4.6-2.8-5.5-5.4-.2-.7-.2-1.4.1-2z" fill="currentColor" stroke="none"/></g></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     </defs>
   </svg>
@@ -232,7 +233,8 @@
           <p data-i18n="c.text">Conte um pouco sobre a sua operação. Um especialista da Agropac retorna para entender o seu momento e propor o melhor caminho.</p>
           <ul class="contact__list">
             <li><a href="tel:+5566996813531"><span class="contact__ico"><svg><use href="#i-phone"/></svg></span><span><small data-i18n="c.phone">Telefone</small>+55 66 99681-3531</span></a></li>
-            <li><a href="mailto:contato@agropacagronegocios.com.br"><span class="contact__ico"><svg><use href="#i-mail"/></svg></span><span><small data-i18n="c.mail">E-mail</small>contato@<wbr>agropacagronegocios.com.br</span></a></li>
+            <li><a href="https://wa.me/5566996813531" target="_blank" rel="noopener" data-wa><span class="contact__ico contact__ico--wa"><svg><use href="#i-wa"/></svg></span><span><small>WhatsApp</small><span data-i18n="c.wa">Fale agora pelo WhatsApp</span></span></a></li>
+            <li><a href="mailto:agropacagronegocios@gmail.com"><span class="contact__ico"><svg><use href="#i-mail"/></svg></span><span><small data-i18n="c.mail">E-mail</small>agropacagronegocios<wbr>@gmail.com</span></a></li>
           </ul>
         </div>
         <form class="form" id="contactForm" novalidate>
@@ -247,6 +249,10 @@
       </div>
     </section>
   </main>
+
+  <a class="wa-float" href="https://wa.me/5566996813531" target="_blank" rel="noopener" data-wa aria-label="WhatsApp">
+    <svg><use href="#i-wa"/></svg><span data-i18n="c.waShort">Fale conosco</span>
+  </a>
 
   <footer class="footer">
     <div class="footer__brand">

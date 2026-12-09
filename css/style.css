@@ -169,6 +169,13 @@ body.no-webgl{background:linear-gradient(180deg,#2b3f55 0%,#f3a35c 38%,#fcc97f 4
 .contact__list small{display:block;font:600 .66rem/1.4 var(--ff-head);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);word-break:normal}
 .contact__ico{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-2);background:rgba(24,60,43,.6)}
 .contact__ico svg{width:20px;height:20px}
+.contact__ico--wa{background:#1f9d55;border-color:#25D366;color:#fff}
+.wa-float{position:fixed;right:24px;bottom:24px;z-index:45;display:flex;align-items:center;gap:10px;height:58px;padding:0 20px 0 16px;border-radius:40px;background:#25D366;color:#fff;font:700 .78rem/1 var(--ff-head);letter-spacing:.1em;text-transform:uppercase;box-shadow:0 14px 34px -10px rgba(0,0,0,.6);transition:transform .3s var(--ease),box-shadow .3s}
+.wa-float svg{width:28px;height:28px;flex:none}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #25D366;animation:waPulse 2.4s ease-out infinite}
+.wa-float:hover{transform:translateY(-3px);box-shadow:0 18px 40px -10px rgba(37,211,102,.6)}
+@keyframes waPulse{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+@media (max-width:640px){.wa-float{width:58px;padding:0;justify-content:center;right:16px;bottom:16px}.wa-float span{display:none}}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .form .full{grid-column:1/-1}
 .form label span{display:block;font:600 .7rem/1 var(--ff-head);letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px;opacity:.75}
