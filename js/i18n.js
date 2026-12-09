@@ -40,7 +40,7 @@ window.AGRO_I18N = {
     "c.text": "Conte um pouco sobre a sua operação. Um especialista da Agropac retorna para entender o seu momento e propor o melhor caminho.",
     "f.name": "Nome", "f.company": "Fazenda / Empresa", "f.email": "E-mail", "f.phone": "Telefone / WhatsApp", "f.msg": "Como podemos ajudar?", "f.send": "Enviar mensagem",
     "f.err": "Preencha nome, e-mail válido e mensagem.", "f.ok": "Abrindo seu aplicativo de e-mail…",
-    "footer.rights": "Todos os direitos reservados."
+    "footer.rights": "Todos os direitos reservados.", "footer.dev": "Desenvolvido por"
   },
   en: {
     _title: "Agropac | Integrated solutions from field to market",
@@ -82,6 +82,6 @@ window.AGRO_I18N = {
     "c.text": "Tell us a little about your operation. An Agropac specialist will get back to you to understand your needs and suggest the best path.",
     "f.name": "Name", "f.company": "Farm / Company", "f.email": "Email", "f.phone": "Phone / WhatsApp", "f.msg": "How can we help?", "f.send": "Send message",
     "f.err": "Please fill in your name, a valid email and a message.", "f.ok": "Opening your email app…",
-    "footer.rights": "All rights reserved."
+    "footer.rights": "All rights reserved.", "footer.dev": "Developed by"
   }
 };

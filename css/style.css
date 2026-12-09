@@ -178,6 +178,10 @@ body.no-webgl{background:linear-gradient(180deg,#2b3f55 0%,#f3a35c 38%,#fcc97f 4
 .footer__brand strong{display:block;font:800 1.1rem var(--ff-head);letter-spacing:.14em}
 .footer__brand span{display:block;max-width:180px;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7;line-height:1.5}
 .footer p{opacity:.6}
+.credit{flex-basis:100%;text-align:center;padding-top:18px;border-top:1px solid var(--glass-b);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.65;transition:opacity .3s}
+.credit strong{font-family:var(--ff-head);font-weight:700;letter-spacing:.1em;opacity:1}
+.credit b{color:#00E5FF;font-weight:700}
+.credit:hover{opacity:1}
 
 /* HUD */
 .hud{position:fixed;right:28px;top:50%;transform:translateY(-50%);z-index:30;display:flex;gap:14px;opacity:0;pointer-events:none;transition:opacity .6s}
