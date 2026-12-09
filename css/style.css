@@ -71,8 +71,10 @@ body.no-webgl{background:linear-gradient(180deg,#2b3f55 0%,#f3a35c 38%,#fcc97f 4
 .nav__right{display:flex;align-items:center;gap:18px}
 .lang{display:flex;align-items:center;gap:6px;border:1px solid var(--glass-b);border-radius:40px;padding:4px}
 .lang span{width:1px;height:14px;background:var(--glass-b)}
-.lang button{background:none;border:0;color:var(--cream);font:700 .72rem/1 var(--ff-head);letter-spacing:.12em;padding:7px 10px;border-radius:30px;cursor:pointer;opacity:.6;transition:.3s}
-.lang button.is-active{background:var(--gold);color:var(--green-2);opacity:1}
+.lang button{display:grid;place-items:center;background:none;border:0;padding:5px 7px;border-radius:30px;cursor:pointer;opacity:.5;filter:grayscale(.6);transition:.3s}
+.lang button svg{width:26px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 2px 6px rgba(0,0,0,.4)}
+.lang button:hover{opacity:.85;filter:none}
+.lang button.is-active{background:rgba(217,170,40,.22);box-shadow:inset 0 0 0 1.5px var(--gold);opacity:1;filter:none}
 .burger{display:none;background:none;border:0;width:34px;height:34px;cursor:pointer;position:relative}
 .burger span{position:absolute;left:6px;right:6px;height:2px;background:var(--cream);transition:.35s var(--ease)}
 .burger span:first-child{top:12px}.burger span:last-child{top:20px}
