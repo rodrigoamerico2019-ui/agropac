@@ -1,0 +1,10 @@
+﻿services:
+  - type: web
+    name: agropac
+    runtime: static
+    staticPublishPath: .
+    buildCommand: ""
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=3600

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agropac | Soluções integradas do campo ao mercado</title>
+  <meta name="description" content="Agropac — especialistas em resultado no agronegócio. Plantio, desenvolvimento, colheita, qualidade, logística e mercado em uma só solução.">
+  <meta name="theme-color" content="#183C2B">
+  <link rel="canonical" href="https://agropacagronegocios.com.br/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Agropac | Especialistas em resultado no agronegócio">
+  <meta property="og:description" content="Soluções integradas do campo ao mercado: produção, qualidade, logística e mercado.">
+  <meta property="og:url" content="https://agropacagronegocios.com.br/">
+  <link rel="icon" href="assets/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <meta property="og:image" content="https://agropacagronegocios.com.br/assets/img/og.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" as="image" href="assets/img/campo-soja.webp" fetchpriority="high">
+</head>
+<body>
+
+  <!-- Ícones reutilizáveis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="logo-mark" viewBox="0 0 120 60">
+        <defs>
+          <linearGradient id="gSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6CD55"/><stop offset="1" stop-color="#D9AA28"/></linearGradient>
+          <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B8861C"/><stop offset=".5" stop-color="#F2C94C"/><stop offset="1" stop-color="#D9AA28"/></linearGradient>
+        </defs>
+        <path d="M38 30a22 22 0 0 1 44 0z" fill="url(#gSun)"/>
+        <path d="M4 34 L30 22 C58 12 88 14 116 22 L116 30 C88 22 60 22 34 32 Z" fill="currentColor"/>
+        <path d="M4 40 C36 30 72 26 116 34 L116 38 C74 32 40 36 10 46 Z" fill="url(#gGold)"/>
+        <path d="M14 50 C44 40 80 36 116 42 L116 56 L4 56 Z" fill="currentColor"/>
+        <path d="M40 56 C60 46 84 42 116 46 L116 49 C88 46 66 50 52 56 Z" fill="#fff" opacity=".85"/>
+        <path d="M72 56 C86 50 100 48 116 50 L116 52 C102 51 92 53 84 56 Z" fill="#fff" opacity=".85"/>
+      </symbol>
+      <symbol id="i-sprout" viewBox="0 0 48 48"><path d="M24 42V22M24 24c0-8-6-13-15-13 0 9 6 13 15 13zm0 4c0-8 6-13 15-13 0 9-6 13-15 13z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-leaves" viewBox="0 0 48 48"><path d="M24 43V18M24 30c-9 0-15-6-15-15 9 0 15 6 15 15zm0-4c0-9 6-16 15-16 0 9-6 16-15 16zM24 18c-3-4-3-9 0-13 3 4 3 9 0 13z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-harvester" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30h28V20H24l-3-7h-8v17"/><path d="M36 24h6v10H8"/><circle cx="15" cy="36" r="4"/><circle cx="32" cy="37" r="3"/><path d="M14 13v7M18 13v7"/></g></symbol>
+      <symbol id="i-badge" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="19" r="12"/><path d="m19 19 4 4 7-8M17 29l-4 13 6-3 4 5 3-9M31 29l4 13-6-3-4 5"/></g></symbol>
+      <symbol id="i-truck" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h26v22H4zM30 20h8l6 7v7H30"/><circle cx="12" cy="36" r="4"/><circle cx="36" cy="36" r="4"/></g></symbol>
+      <symbol id="i-chart" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40V32M17 40V26M26 40V22M35 40V14M6 42h38M10 24 22 14l7 5 13-11M36 8h6v6"/></g></symbol>
+      <symbol id="i-hand" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l8-6 8 3h6l6-3 8 6 4 3M12 14l-8 12 6 6M44 26l-6 6"/><path d="M26 17l-7 6c-1.5 1.5 0 4 2 3l6-3 9 9c1 1 1 3-1 3l-3-3m3 3c0 2-2 3-3 2l-3-3m3 3c0 2-2 2-3 1l-3-3m3 3c-1 2-3 1-4 0l-8-7"/></g></symbol>
+      <symbol id="i-target" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="26" r="16"/><circle cx="22" cy="26" r="9"/><circle cx="22" cy="26" r="2"/><path d="m22 26 16-16M32 10h6v6"/></g></symbol>
+      <symbol id="i-shield" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 8 11v11c0 10 7 18 16 21 9-3 16-11 16-21V11z"/><path d="m17 24 5 5 9-10"/></g></symbol>
+      <symbol id="i-gear" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="6"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.4l4.2-4.2M33.2 14.8l4.2-4.2"/><circle cx="24" cy="24" r="13"/></g></symbol>
+      <symbol id="i-plant" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 44V20M24 28c-10 0-16-6-16-15 10 0 16 6 16 15zm0-4c0-9 6-15 16-15 0 9-6 15-16 15zM14 44h20"/></g></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader__inner">
+      <img class="loader__logo" src="assets/logo-agropac-light.png" alt="Agropac">
+      <div class="loader__bar"><span id="loaderBar"></span></div>
+      <div class="loader__hint" data-i18n="loader">Preparando o campo…</div>
+    </div>
+  </div>
+
+  <!-- Cena fotográfica imersiva -->
+  <div class="stage" id="stage" aria-hidden="true"></div>
+  <canvas class="motes" id="motes" aria-hidden="true"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+  <!-- Cabeçalho -->
+  <header class="nav" id="nav">
+    <a href="#inicio" class="brand" aria-label="Agropac">
+      <img class="brand__logo" src="assets/logo-agropac-light.png" alt="Agropac">
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#sobre" data-i18n="nav.about">Sobre</a>
+      <a href="#jornada" data-i18n="nav.journey">Jornada</a>
+      <a href="#diferenciais" data-i18n="nav.why">Diferenciais</a>
+      <a href="#contato" data-i18n="nav.contact">Contato</a>
+    </nav>
+    <div class="nav__right">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button data-lang="pt" class="is-active">PT</button>
+        <span></span>
+        <button data-lang="en">EN</button>
+      </div>
+      <a href="#contato" class="btn btn--gold btn--sm magnetic" data-i18n="nav.cta">Fale conosco</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- Indicador da jornada -->
+  <aside class="hud" id="hud" aria-hidden="true">
+    <div class="hud__line"><span id="hudFill"></span></div>
+    <ol class="hud__steps">
+      <li data-step="plantio"><i></i><b data-i18n="s1.name">Plantio</b></li>
+      <li data-step="desenvolvimento"><i></i><b data-i18n="s2.name">Desenvolvimento</b></li>
+      <li data-step="colheita"><i></i><b data-i18n="s3.name">Colheita</b></li>
+      <li data-step="qualidade"><i></i><b data-i18n="s4.name">Qualidade</b></li>
+      <li data-step="logistica"><i></i><b data-i18n="s5.name">Logística</b></li>
+      <li data-step="resultados"><i></i><b data-i18n="s6.name">Resultados</b></li>
+    </ol>
+  </aside>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio" data-scene="hero">
+      <div class="hero__content">
+        <p class="eyebrow reveal" data-i18n="hero.eyebrow">Soluções integradas do campo ao mercado</p>
+        <h1 class="hero__title">
+          <span class="line"><span class="reveal-up" data-i18n="hero.t1">Especialistas</span></span>
+          <span class="line"><span class="reveal-up d1" data-i18n="hero.t2">em resultado</span></span>
+          <span class="line"><span class="reveal-up d2 gold" data-i18n="hero.t3">no agronegócio</span></span>
+        </h1>
+        <div class="hero__rule reveal d3"></div>
+        <ul class="pillars reveal d3">
+          <li data-i18n="p.prod">Produção</li><li data-i18n="p.qual">Qualidade</li><li data-i18n="p.log">Logística</li><li data-i18n="p.mkt">Mercado</li>
+        </ul>
+        <p class="hero__lead reveal d4" data-i18n="hero.lead">Acompanhamos cada etapa da sua produção — do plantio à entrega — com gestão técnica, qualidade garantida e logística eficiente.</p>
+        <div class="hero__ctas reveal d5">
+          <a href="#contato" class="btn btn--gold magnetic"><span data-i18n="hero.cta1">Fale com um especialista</span><svg><use href="#i-arrow"/></svg></a>
+          <a href="#jornada" class="btn btn--ghost magnetic" data-i18n="hero.cta2">Percorra a jornada</a>
+        </div>
+      </div>
+      <div class="scroll-hint">
+        <span class="mouse"><i></i></span>
+        <span data-i18n="hero.scroll">Role para percorrer o campo</span>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="about" id="sobre" data-scene="about">
+      <div class="glass about__card reveal">
+        <p class="eyebrow" data-i18n="about.eyebrow">Quem somos</p>
+        <h2 data-i18n-html="about.title">Do campo ao mercado, <em>um único parceiro.</em></h2>
+        <p data-i18n="about.text">A Agropac integra produção, qualidade, logística e mercado em uma só solução. Atuamos lado a lado com o produtor para transformar o trabalho no campo em resultado concreto — com planejamento, acompanhamento técnico e visão de negócio.</p>
+        <div class="stats">
+          <div class="stat"><strong data-count="6">0</strong><span data-i18n="about.s1">etapas integradas em uma só gestão</span></div>
+          <div class="stat"><strong data-count="360" data-suffix="°">0</strong><span data-i18n="about.s2">de visão sobre a sua operação</span></div>
+          <div class="stat"><strong data-count="1">0</strong><span data-i18n="about.s3">parceiro do início ao fim</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marquee"></div>
+    </div>
+
+    <!-- JORNADA -->
+    <section class="journey" id="jornada">
+      <header class="journey__head reveal" data-scene="journey">
+        <p class="eyebrow" data-i18n="j.eyebrow">A jornada Agropac</p>
+        <h2 data-i18n-html="j.title">Seis etapas. <em>Um só resultado.</em></h2>
+        <p data-i18n="j.text">Continue rolando e atravesse a lavoura com a gente: cada etapa é acompanhada de perto, do primeiro grão à negociação final.</p>
+      </header>
+
+      <article class="step" data-scene="plantio" data-step-id="plantio">
+        <div class="glass step__card reveal">
+          <div class="step__top"><span class="step__num">01</span><span class="icon"><svg><use href="#i-sprout"/></svg></span></div>
+          <h3 data-i18n="s1.name">Plantio</h3>
+          <p class="step__claim" data-i18n="s1.claim">Começo certo, safra forte.</p>
+          <p data-i18n="s1.text">Planejamento de área, escolha de insumos e orientação técnica para que cada semente tenha o melhor começo possível.</p>
+        </div>
+      </article>
+      <article class="step step--right" data-scene="desenvolvimento" data-step-id="desenvolvimento">
+        <div class="glass step__card reveal">
+          <div class="step__top"><span class="step__num">02</span><span class="icon"><svg><use href="#i-leaves"/></svg></span></div>
+          <h3 data-i18n="s2.name">Desenvolvimento</h3>
+          <p class="step__claim" data-i18n="s2.claim">Acompanhamento em cada fase.</p>
+          <p data-i18n="s2.text">Monitoramento da lavoura, manejo e suporte técnico contínuo para proteger todo o potencial produtivo.</p>
+        </div>
+      </article>
+      <article class="step" data-scene="colheita" data-step-id="colheita">
+        <div class="glass step__card reveal">
+          <div class="step__top"><span class="step__num">03</span><span class="icon"><svg><use href="#i-harvester"/></svg></span></div>
+          <h3 data-i18n="s3.name">Colheita</h3>
+          <p class="step__claim" data-i18n="s3.claim">Hora de colher o resultado.</p>
+          <p data-i18n="s3.text">Apoio no planejamento e na execução da colheita para reduzir perdas e ganhar eficiência em cada hectare.</p>
+        </div>
+      </article>
+      <article class="step step--right" data-scene="qualidade" data-step-id="qualidade">
+        <div class="glass step__card reveal">
+          <div class="step__top"><span class="step__num">04</span><span class="icon"><svg><use href="#i-badge"/></svg></span></div>
+          <h3 data-i18n="s4.name">Qualidade</h3>
+          <p class="step__claim" data-i18n="s4.claim">Seleção que valoriza sua produção.</p>
+          <p data-i18n="s4.text">Classificação e controle de qualidade que agregam valor ao produto e abrem portas no mercado.</p>
+        </div>
+      </article>
+      <article class="step" data-scene="logistica" data-step-id="logistica">
+        <div class="glass step__card reveal">
+          <div class="step__top"><span class="step__num">05</span><span class="icon"><svg><use href="#i-truck"/></svg></span></div>
+          <h3 data-i18n="s5.name">Logística</h3>
+          <p class="step__claim" data-i18n="s5.claim">Da fazenda ao mercado, sem atrito.</p>
+          <p data-i18n="s5.text">Armazenagem, transporte e coordenação logística para entregar no prazo, com segurança e menor custo.</p>
+        </div>
+      </article>
+      <article class="step step--right" data-scene="resultados" data-step-id="resultados">
+        <div class="glass step__card reveal">
+          <div class="step__top"><span class="step__num">06</span><span class="icon"><svg><use href="#i-chart"/></svg></span></div>
+          <h3 data-i18n="s6.name">Resultados</h3>
+          <p class="step__claim" data-i18n="s6.claim">Mais valor para o seu negócio.</p>
+          <p data-i18n="s6.text">Comercialização estratégica e acompanhamento de indicadores para que a sua safra renda o que ela merece.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section class="why" id="diferenciais" data-scene="why">
+      <header class="why__head reveal">
+        <p class="eyebrow" data-i18n="w.eyebrow">Por que a Agropac</p>
+        <h2 data-i18n-html="w.title">Compromisso com o <em>seu resultado.</em></h2>
+      </header>
+      <div class="why__grid">
+        <div class="tile glass reveal tilt"><span class="icon"><svg><use href="#i-hand"/></svg></span><h4 data-i18n="w1.t">Parceria de longo prazo</h4><p data-i18n="w1.d">Relações construídas safra após safra, com transparência e confiança.</p></div>
+        <div class="tile glass reveal d1 tilt"><span class="icon"><svg><use href="#i-target"/></svg></span><h4 data-i18n="w2.t">Gestão e acompanhamento técnico</h4><p data-i18n="w2.d">Equipe presente no campo, com decisões baseadas em dados.</p></div>
+        <div class="tile glass reveal d2 tilt"><span class="icon"><svg><use href="#i-shield"/></svg></span><h4 data-i18n="w3.t">Qualidade garantida</h4><p data-i18n="w3.d">Padrões rigorosos de seleção e classificação em cada lote.</p></div>
+        <div class="tile glass reveal d3 tilt"><span class="icon"><svg><use href="#i-gear"/></svg></span><h4 data-i18n="w4.t">Eficiência operacional</h4><p data-i18n="w4.d">Processos integrados que reduzem perdas, tempo e custo.</p></div>
+        <div class="tile glass reveal d4 tilt"><span class="icon"><svg><use href="#i-plant"/></svg></span><h4 data-i18n="w5.t">Mais valor para a sua produção</h4><p data-i18n="w5.d">Acesso a mercado e negociação estratégica para valorizar a safra.</p></div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contact" id="contato" data-scene="contact">
+      <div class="contact__wrap glass reveal">
+        <div class="contact__text">
+          <p class="eyebrow" data-i18n="c.eyebrow">Contato</p>
+          <h2 data-i18n-html="c.title">Vamos cultivar <em>resultados juntos.</em></h2>
+          <p data-i18n="c.text">Conte um pouco sobre a sua operação. Um especialista da Agropac retorna para entender o seu momento e propor o melhor caminho.</p>
+          <a class="contact__mail" href="mailto:contato@agropacagronegocios.com.br">contato@agropacagronegocios.com.br</a>
+        </div>
+        <form class="form" id="contactForm" novalidate>
+          <label><span data-i18n="f.name">Nome</span><input name="nome" required autocomplete="name"></label>
+          <label><span data-i18n="f.company">Fazenda / Empresa</span><input name="empresa" autocomplete="organization"></label>
+          <label><span data-i18n="f.email">E-mail</span><input name="email" type="email" required autocomplete="email"></label>
+          <label><span data-i18n="f.phone">Telefone / WhatsApp</span><input name="telefone" type="tel" autocomplete="tel"></label>
+          <label class="full"><span data-i18n="f.msg">Como podemos ajudar?</span><textarea name="mensagem" rows="4" required></textarea></label>
+          <button class="btn btn--gold magnetic full" type="submit"><span data-i18n="f.send">Enviar mensagem</span><svg><use href="#i-arrow"/></svg></button>
+          <p class="form__note" id="formNote" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__brand">
+      <img class="footer__logo" src="assets/logo-agropac-light.png" alt="Agropac">
+      <div><span data-i18n="hero.eyebrow">Soluções integradas do campo ao mercado</span></div>
+    </div>
+    <p>© <span id="year">2026</span> Agropac · agropacagronegocios.com.br · <span data-i18n="footer.rights">Todos os direitos reservados.</span></p>
+  </footer>
+
+  <noscript><style>.loader{display:none}.reveal,.reveal-up{opacity:1!important;transform:none!important}</style></noscript>
+  <script src="js/i18n.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/photo-scene.js"></script>
+</body>
+</html>
