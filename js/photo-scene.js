@@ -11,8 +11,8 @@
   // fotos + posição do sol (em % da imagem)
   const PHOTOS = {
     soja:          { src: "campo-soja",         sun: [28, 38.5] },
-    aerea:         { src: "aerea-por-do-sol",   sun: [15.4, 24.7] },
-    colheitadeira: { src: "colheitadeira",      sun: [33.8, 17.5] },
+    aerea:         { src: "aerea-por-do-sol",   sun: [15.4, 24.7], video: "aerea-drone" },
+    colheitadeira: { src: "colheitadeira",      sun: [33.8, 17.5], video: "colheitadeira" },
     silos:         { src: "silos-graos",        sun: [6.5, 46] },
     caminhao:      { src: "logistica-caminhao", sun: [14, 45] },
   };
@@ -40,12 +40,25 @@
     img.alt = "";
     img.decoding = "async";
     img.src = `assets/img/${p.src}${small ? "-960" : ""}.webp`;
+    // vídeo em loop por cima da foto (a foto serve de capa enquanto o vídeo carrega)
+    let video = null;
+    if (p.video && !reduce) {
+      video = document.createElement("video");
+      video.muted = true; video.loop = true; video.playsInline = true;
+      video.setAttribute("muted", ""); video.setAttribute("playsinline", "");
+      video.preload = "metadata";
+      video.poster = img.src;
+      video.src = `assets/video/${p.video}${small ? "-540" : ""}.mp4`;
+      video.addEventListener("playing", () => el.classList.add("has-video"), { once: true });
+    }
     const flare = document.createElement("i");
     flare.className = "flare";
     flare.style.left = p.sun[0] + "%"; flare.style.top = p.sun[1] + "%";
-    el.append(img, flare);
+    el.append(img);
+    if (video) el.append(video);
+    el.append(flare);
     stage.appendChild(el);
-    layers[key] = { el };
+    layers[key] = { el, video };
     return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
   });
   const glow = document.createElement("div");
@@ -126,8 +139,14 @@
       if (t) { c.o += (t.o - c.o) * k; c.x += (t.x - c.x) * k; c.y += (t.y - c.y) * k; c.s += (t.s - c.s) * k; }
       else c.o += (0 - c.o) * k;
       const L = layers[key];
-      if (c.o < 0.002) { if (L.vis !== false) { L.el.style.visibility = "hidden"; L.vis = false; } continue; }
-      if (L.vis !== true) { L.el.style.visibility = "visible"; L.vis = true; }
+      if (c.o < 0.002) {
+        if (L.vis !== false) { L.el.style.visibility = "hidden"; L.vis = false; if (L.video) L.video.pause(); }
+        continue;
+      }
+      if (L.vis !== true) {
+        L.el.style.visibility = "visible"; L.vis = true;
+        if (L.video) { L.video.preload = "auto"; const pr = L.video.play(); pr && pr.catch(() => {}); }
+      }
       const s = Math.max(1, c.s * breathe * 1.03);
       const W = W0 * s, H = H0 * s;
       // leva o ponto de foco para o centro, sem nunca mostrar borda

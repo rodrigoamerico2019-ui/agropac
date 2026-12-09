@@ -23,7 +23,9 @@ h2 em,.gold{font-style:normal;color:var(--gold);background:linear-gradient(90deg
 /* Canvas + camadas */
 .stage{position:fixed;inset:0;overflow:hidden;z-index:0;background:#0F2A1E}
 .shot{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity;visibility:hidden;opacity:0}
-.shot img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(1.08) contrast(1.04)}
+.shot img,.shot video{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(1.08) contrast(1.04)}
+.shot video{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.shot.has-video video{opacity:1}
 .flare{position:absolute;width:46vmax;height:46vmax;margin:-23vmax 0 0 -23vmax;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
   background:radial-gradient(circle,rgba(255,236,170,.55) 0,rgba(255,196,90,.22) 18%,rgba(255,170,60,.06) 40%,transparent 62%);animation:flare 7s ease-in-out infinite}
 @keyframes flare{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
