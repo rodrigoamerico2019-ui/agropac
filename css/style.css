@@ -163,7 +163,12 @@ body.no-webgl{background:linear-gradient(180deg,#2b3f55 0%,#f3a35c 38%,#fcc97f 4
 .contact__wrap{width:100%;display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,70px);padding:clamp(28px,5vw,64px)}
 .contact__text h2{margin-bottom:20px}
 .contact__text p{opacity:.85;max-width:440px}
-.contact__mail{display:inline-block;margin-top:26px;font:600 1rem var(--ff-head);color:var(--gold);border-bottom:1px solid rgba(217,170,40,.4);padding-bottom:4px;word-break:break-all}
+.contact__list{list-style:none;margin-top:28px;display:grid;gap:14px}
+.contact__list a{display:flex;align-items:center;gap:14px;font:600 clamp(.88rem,1.2vw,1rem)/1.35 var(--ff-head);color:var(--cream);word-break:normal;transition:color .3s}
+.contact__list a:hover{color:var(--gold-2)}
+.contact__list small{display:block;font:600 .66rem/1.4 var(--ff-head);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);word-break:normal}
+.contact__ico{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-2);background:rgba(24,60,43,.6)}
+.contact__ico svg{width:20px;height:20px}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .form .full{grid-column:1/-1}
 .form label span{display:block;font:600 .7rem/1 var(--ff-head);letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px;opacity:.75}
