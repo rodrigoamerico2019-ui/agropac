@@ -1,32 +1,34 @@
-/* AGROPAC — câmera fotográfica guiada pelo scroll
-   Cada seção define um "enquadramento" sobre uma foto real (foco x/y + zoom).
-   Entre seções da mesma foto a câmera desliza; entre fotos diferentes há transição com mergulho. */
+/* AGROPAC — plano-sequência fotográfico guiado pelo scroll
+   Cada seção tem um enquadramento inicial e final sobre uma foto real; a câmera nunca para.
+   Na divisa entre seções as fotos se fundem enquanto as duas seguem em movimento,
+   com um brilho de sol que costura a passagem. */
 (function () {
   const stage = document.getElementById("stage");
   const small = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio, 2) <= 1100;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const AR = 1672 / 941;
 
-  // fotos + posição do sol (em % da imagem) para o brilho
+  // fotos + posição do sol (em % da imagem)
   const PHOTOS = {
-    soja:      { src: "campo-soja",         sun: [28, 38.5] },
-    aerea:     { src: "aerea-por-do-sol",   sun: [15.4, 24.7] },
-    silos:     { src: "silos-graos",        sun: [6.5, 46] },
-    caminhao:  { src: "logistica-caminhao", sun: [14, 45] },
+    soja:          { src: "campo-soja",         sun: [28, 38.5] },
+    aerea:         { src: "aerea-por-do-sol",   sun: [15.4, 24.7] },
+    colheitadeira: { src: "colheitadeira",      sun: [33.8, 17.5] },
+    silos:         { src: "silos-graos",        sun: [6.5, 46] },
+    caminhao:      { src: "logistica-caminhao", sun: [14, 45] },
   };
-  // enquadramentos: [foto, focoX%, focoY%, zoom]
+  // [foto, x0, y0, zoom0, x1, y1, zoom1] — enquadramento ao entrar e ao sair da seção
   const SHOTS = {
-    hero:            ["soja", 40, 55, 1.06],
-    about:           ["aerea", 62, 38, 1.08],
-    journey:         ["aerea", 30, 62, 1.28],
-    plantio:         ["soja", 22, 74, 1.5],
-    desenvolvimento: ["aerea", 22, 82, 1.7],
-    colheita:        ["silos", 74, 40, 1.3],
-    qualidade:       ["silos", 82, 46, 1.75],
-    logistica:       ["caminhao", 76, 58, 1.22],
-    resultados:      ["aerea", 55, 34, 1.04],
-    why:             ["caminhao", 42, 40, 1.12],
-    contact:         ["soja", 30, 42, 1.1],
+    hero:            ["soja",          48, 52, 1.04,  40, 56, 1.14],
+    about:           ["aerea",         70, 40, 1.06,  58, 46, 1.16],
+    journey:         ["aerea",         50, 56, 1.18,  36, 66, 1.34],
+    plantio:         ["soja",          32, 66, 1.32,  20, 76, 1.55],
+    desenvolvimento: ["aerea",         30, 76, 1.48,  16, 86, 1.72],
+    colheita:        ["colheitadeira", 50, 46, 1.06,  62, 62, 1.28],
+    qualidade:       ["silos",         70, 40, 1.24,  80, 48, 1.6],
+    logistica:       ["caminhao",      64, 56, 1.1,   78, 60, 1.3],
+    resultados:      ["aerea",         40, 30, 1.02,  60, 38, 1.12],
+    why:             ["caminhao",      36, 44, 1.06,  46, 40, 1.16],
+    contact:         ["colheitadeira", 42, 34, 1.04,  34, 22, 1.16],
   };
 
   /* ---------- camadas ---------- */
@@ -43,56 +45,61 @@
     flare.style.left = p.sun[0] + "%"; flare.style.top = p.sun[1] + "%";
     el.append(img, flare);
     stage.appendChild(el);
-    layers[key] = { el, op: 0 };
+    layers[key] = { el };
     return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
   });
+  const glow = document.createElement("div");
+  glow.className = "glow";
+  stage.appendChild(glow);
 
-  /* ---------- âncoras das seções ---------- */
-  // cada seção "segura" seu enquadramento enquanto ocupa a tela; a transição acontece na divisa
-  let anchors = [];
+  /* ---------- linha do tempo ---------- */
+  // cada seção ocupa o trecho de scroll em que ela cruza o meio da tela
+  let secs = [], T = 300;
   function computeAnchors() {
     const vh = innerHeight;
-    anchors = [...document.querySelectorAll("[data-scene]")]
+    T = vh * 0.45;                                   // meia-duração da fusão entre seções
+    secs = [...document.querySelectorAll("[data-scene]")]
       .map(el => {
         const r = el.getBoundingClientRect(), top = r.top + scrollY;
-        const y0 = top - vh * 0.3, y1 = Math.max(y0, top + r.height - vh * 0.7);
-        return { y0, y1, s: SHOTS[el.dataset.scene] };
+        return { a: top - vh * 0.5, b: top + r.height - vh * 0.5, s: SHOTS[el.dataset.scene] };
       })
-      .filter(a => a.s).sort((a, b) => a.y0 - b.y0);
-    anchors[0].y0 = -1e9;
-    anchors[anchors.length - 1].y1 = 1e9;
+      .filter(x => x.s).sort((p, q) => p.a - q.a);
+    for (let i = 0; i < secs.length - 1; i++) secs[i].b = secs[i + 1].a;   // trechos contíguos
   }
 
   const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const lerp = (a, b, t) => a + (b - a) * t;
-  const drift = (S, u) => ({ x: S[1] + 3 * (u - .5), y: S[2], s: S[3] * (1 + 0.06 * u) });
+  // posição da câmera na seção (u pode passar de 0..1: a câmera continua andando durante a fusão)
+  function cam(sec, y) {
+    const S = sec.s, u = (y - sec.a) / Math.max(1, sec.b - sec.a);
+    const e = u < 0 || u > 1 ? u : u * u * (3 - 2 * u) * 0.35 + u * 0.65;   // leve aceleração no meio
+    return { x: lerp(S[1], S[4], e), y: lerp(S[2], S[5], e), s: lerp(S[3], S[6], e) };
+  }
 
   function targets(y) {
     const out = {};
-    for (let i = 0; i < anchors.length; i++) {
-      const a = anchors[i], b = anchors[i + 1];
-      const span = Math.max(1, Math.min(a.y1, 4e8) - Math.max(a.y0, -4e8));
-      if (y <= a.y1) {                                  // dentro da seção: câmera desliza devagar
-        const u = a.y0 < -1e8 ? Math.min(1, Math.max(0, y / Math.max(1, a.y1))) : Math.min(1, Math.max(0, (y - a.y0) / span));
-        const d = drift(a.s, a.y1 > 1e8 ? 0.5 : u);
-        out[a.s[0]] = { o: 1, ...d }; return out;
-      }
-      if (b && y < b.y0) {                              // passagem para a próxima seção
-        const t = ss(a.y1, b.y0, y), A = drift(a.s, 1), B = drift(b.s, 0);
-        if (a.s[0] === b.s[0]) {
-          out[a.s[0]] = { o: 1, x: lerp(A.x, B.x, t), y: lerp(A.y, B.y, t), s: lerp(A.s, B.s, t) };
-        } else {
-          out[a.s[0]] = { o: 1 - t, x: A.x, y: A.y, s: A.s * (1 + 0.3 * t) };        // mergulha na que sai
-          out[b.s[0]] = { o: t, x: B.x, y: B.y, s: B.s * (1 + 0.15 * (1 - t)) };     // a nova assenta
-        }
-        return out;
-      }
+    let i = secs.findIndex(s => y < s.b);
+    if (i < 0) i = secs.length - 1;
+    const sec = secs[i];
+    // fusão com a seção anterior ou com a próxima?
+    let A, B, t;
+    if (i < secs.length - 1 && y > sec.b - T) { A = sec; B = secs[i + 1]; t = ss(sec.b - T, sec.b + T, y); }
+    else if (i > 0 && y < sec.a + T) { A = secs[i - 1]; B = sec; t = ss(sec.a - T, sec.a + T, y); }
+    if (!A) { out[sec.s[0]] = { o: 1, ...cam(sec, y) }; return { out, flash: 0 }; }
+    const ca = cam(A, y), cb = cam(B, y);
+    if (A.s[0] === B.s[0]) {
+      out[A.s[0]] = { o: 1, x: lerp(ca.x, cb.x, t), y: lerp(ca.y, cb.y, t), s: lerp(ca.s, cb.s, t) };
+      return { out, flash: 0 };
     }
-    const L = anchors[anchors.length - 1].s; out[L[0]] = { o: 1, x: L[1], y: L[2], s: L[3] }; return out;
+    out[A.s[0]] = { o: 1 - t, ...ca };
+    out[B.s[0]] = { o: t, ...cb };
+    return { out, flash: Math.sin(Math.PI * t) };
   }
+
   /* ---------- render ---------- */
   const cur = {};
   Object.keys(PHOTOS).forEach(k => (cur[k] = { o: 0, x: 50, y: 50, s: 1.1 }));
+  let flash = 0;
   const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
   addEventListener("pointermove", e => { mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; }, { passive: true });
 
@@ -107,22 +114,25 @@
   function frame(now) {
     const dt = Math.min(0.5, (now - last) / 1000); last = now;
     const tg = targets(scrollY);
-    const k = first || reduce ? 1 : 1 - Math.pow(0.002, dt);
-    mouse.sx += (mouse.x - mouse.sx) * 0.06; mouse.sy += (mouse.y - mouse.sy) * 0.06;
-    const breathe = reduce ? 1 : 1 + 0.015 * Math.sin(now / 4000);
+    const k = first || reduce ? 1 : 1 - Math.pow(0.03, dt);      // inércia suave da câmera
+    mouse.sx += (mouse.x - mouse.sx) * 0.04; mouse.sy += (mouse.y - mouse.sy) * 0.04;
+    const breathe = reduce ? 1 : 1 + 0.012 * Math.sin(now / 4500);
     const vw = innerWidth, vh = innerHeight;
+    flash += (tg.flash - flash) * k;
+    glow.style.opacity = (flash * 0.55).toFixed(3);
 
     for (const key in layers) {
-      const c = cur[key], t = tg[key] || { o: 0, x: c.x, y: c.y, s: c.s };
-      c.o += (t.o - c.o) * k; c.x += (t.x - c.x) * k; c.y += (t.y - c.y) * k; c.s += (t.s - c.s) * k;
+      const c = cur[key], t = tg.out[key];
+      if (t) { c.o += (t.o - c.o) * k; c.x += (t.x - c.x) * k; c.y += (t.y - c.y) * k; c.s += (t.s - c.s) * k; }
+      else c.o += (0 - c.o) * k;
       const L = layers[key];
       if (c.o < 0.002) { if (L.vis !== false) { L.el.style.visibility = "hidden"; L.vis = false; } continue; }
       if (L.vis !== true) { L.el.style.visibility = "visible"; L.vis = true; }
       const s = Math.max(1, c.s * breathe * 1.03);
       const W = W0 * s, H = H0 * s;
       // leva o ponto de foco para o centro, sem nunca mostrar borda
-      let left = vw / 2 - (c.x / 100 - mouse.sx * 0.03) * W;
-      let top = vh / 2 - (c.y / 100 - mouse.sy * 0.03) * H;
+      let left = vw / 2 - (c.x / 100 - mouse.sx * 0.025) * W;
+      let top = vh / 2 - (c.y / 100 - mouse.sy * 0.025) * H;
       left = Math.min(0, Math.max(vw - W, left));
       top = Math.min(0, Math.max(vh - H, top));
       L.el.style.opacity = c.o.toFixed(3);
@@ -132,6 +142,12 @@
     requestAnimationFrame(frame);
   }
 
+  /* ---------- rolagem suave com inércia (desktop) ---------- */
+  if (window.Lenis && !reduce && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    const lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.9, anchors: { offset: 0 } });
+    (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+    window.agroLenis = lenis;
+  }
   /* ---------- partículas douradas sobre as fotos ---------- */
   const cv = document.getElementById("motes"), cx = cv.getContext("2d");
   const motes = Array.from({ length: small ? 45 : 90 }, () => ({
