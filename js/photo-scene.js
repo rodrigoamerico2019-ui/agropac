@@ -14,7 +14,7 @@
     aerea:         { src: "aerea-por-do-sol",   sun: [15.4, 24.7], video: "aerea-drone" },
     colheitadeira: { src: "colheitadeira",      sun: [33.8, 17.5], video: "colheitadeira" },
     silos:         { src: "silos-graos",        sun: [6.5, 46] },
-    caminhao:      { src: "logistica-caminhao", sun: [14, 45] },
+    caminhao:      { src: "logistica-caminhao", sun: [14, 45], video: "logistica-caminhao" },
   };
   // [foto, x0, y0, zoom0, x1, y1, zoom1] — enquadramento ao entrar e ao sair da seção
   const SHOTS = {
